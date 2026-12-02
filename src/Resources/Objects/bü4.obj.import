@@ -13,8 +13,9 @@ dest_files=[ "res://.import/bü4.obj-bfa96969a497ec5a78aa1e28c0367f64.mesh", "re
 
 [params]
 
-generate_tangents=true
 scale_mesh=Vector3( 1, 1, 1 )
 offset_mesh=Vector3( 0, 0, 0 )
-octahedral_compression=true
 optimize_mesh_flags=4286
+generate_tangents=true
+vertex_cache_optimization=true
+octahedral_compression=true

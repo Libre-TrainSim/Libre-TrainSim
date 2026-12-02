@@ -13,8 +13,9 @@ dest_files=[ "res://.import/house3.obj-0f5f016ac872577742c7925fc4abe3d8.mesh", "
 
 [params]
 
-generate_tangents=true
 scale_mesh=Vector3( 1, 1, 1 )
 offset_mesh=Vector3( 0, 0, 0 )
-octahedral_compression=true
 optimize_mesh_flags=4286
+generate_tangents=true
+vertex_cache_optimization=true
+octahedral_compression=true

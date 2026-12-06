@@ -1,14 +1,16 @@
-[gd_resource type="DynamicFont" load_steps=4 format=2]
+[gd_resource type="DynamicFont" load_steps=5 format=2]
 
 [ext_resource path="res://Data/Fonts/AutoDynamicFont.gd" type="Script" id=1]
 [ext_resource path="res://Data/Fonts/Oswald-Regular.ttf" type="DynamicFontData" id=2]
 [ext_resource path="res://Data/Fonts/NotoSansJP-Regular.otf" type="DynamicFontData" id=3]
+[ext_resource path="res://Data/Fonts/NotoSansCJKkr-Regular.otf" type="DynamicFontData" id=4]
 
 [resource]
 size = 20
 use_filter = true
 font_data = ExtResource( 2 )
 fallback/0 = ExtResource( 3 )
+fallback/1 = ExtResource( 4 )
 script = ExtResource( 1 )
 desktop_size = 20
 mobile_size = 25

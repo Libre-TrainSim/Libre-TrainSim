@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-var language_selector_prepared = false
+var _session_language: String = ""
 
 onready var tab_container = $JSettings/MarginContainer/VBoxContainer/TabContainer
 
@@ -159,16 +159,21 @@ func set_dynamic_lights(val: bool):
 
 
 func set_language(language_code: String):
+	_session_language = language_code
 	ProjectSettings["locale/overwritten_language"] = language_code
 	save_settings()
 	TranslationServer.set_locale(language_code)
 
 func get_language() -> String:
-	var language_code = ProjectSettings["locale/overwritten_language"]
-	if language_code == "":
-		return TranslationServer.get_locale().rsplit("_")[0]
-	else:
-		return language_code
+	# Editor-feature builds have an English project override. It must not
+	# replace a language chosen in this session when the main menu reloads.
+	if _session_language != "":
+		return _session_language
+	if not OS.has_feature("editor"):
+		var saved_language = ProjectSettings["locale/overwritten_language"]
+		if saved_language != "":
+			return saved_language
+	return TranslationServer.get_locale().rsplit("_")[0]
 
 
 func set_anti_aliasing(val: int):
@@ -253,13 +258,12 @@ func update_and_prepare_language_handling():
 	for i in language_codes.size():
 		_language_table[language_codes[i]] = i
 
-	# Prepare language selector
-	if not language_selector_prepared:
-		for index in range(_language_table.size()):
-			$"%Language".add_item("",index)
-		for language in _language_table.keys():
-			$"%Language".set_item_text(_language_table[language], TranslationServer.get_locale_name(language))
-		language_selector_prepared = true
+	# Tracks and trains can register languages after settings is first opened.
+	# Rebuild the displayed indices together with _language_table.
+	var selector: OptionButton = $"%Language"
+	selector.clear()
+	for index in range(language_codes.size()):
+		selector.add_item(TranslationServer.get_locale_name(language_codes[index]), index)
 
 	# If Language is not found, select one language, which is available
 	var language_code = get_language()

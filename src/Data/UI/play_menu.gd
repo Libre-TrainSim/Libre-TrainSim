@@ -77,9 +77,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func update_breadcrumb():
 	var text = ""
 	if selected_track != "":
-		text += selected_track.get_file().get_basename()
+		text += tr(selected_track.get_file().get_basename())
 	if selected_scenario != "":
-		text += " > " + selected_scenario.get_file().get_basename()
+		text += " > " + tr(selected_scenario.get_file().get_basename())
 	if selected_route != "":
 		text += " > " + selected_route
 	if selected_time != -1:
@@ -110,7 +110,7 @@ func update_tracks() -> void:
 		scenario_selector.show()
 		update_scenarios()
 	for track in ContentLoader.repo.worlds:
-		$V/Tracks/H/ItemList.add_item(track.get_file().get_basename())
+		$V/Tracks/H/ItemList.add_item(tr(track.get_file().get_basename()))
 	$V/Tracks/H/ItemList.select(0)
 
 
@@ -126,7 +126,7 @@ func update_scenarios() -> void:
 		update_routes()
 
 	for scenario in scenarios:
-		$V/Scenarios/ItemList.add_item(scenario.get_file().get_basename())
+		$V/Scenarios/ItemList.add_item(tr(scenario.get_file().get_basename()))
 	$V/Scenarios/ItemList.select(0)
 
 

@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+var _session_language: String = ""
+
 onready var tab_container = $JSettings/MarginContainer/VBoxContainer/TabContainer
 
 func popup():
@@ -157,16 +159,21 @@ func set_dynamic_lights(val: bool):
 
 
 func set_language(language_code: String):
+	_session_language = language_code
 	ProjectSettings["locale/overwritten_language"] = language_code
 	save_settings()
 	TranslationServer.set_locale(language_code)
 
 func get_language() -> String:
-	var language_code = ProjectSettings["locale/overwritten_language"]
-	if language_code == "":
-		return TranslationServer.get_locale().rsplit("_")[0]
-	else:
-		return language_code
+	# Editor-feature builds have an English project override. It must not
+	# replace a language chosen in this session when the main menu reloads.
+	if _session_language != "":
+		return _session_language
+	if not OS.has_feature("editor"):
+		var saved_language = ProjectSettings["locale/overwritten_language"]
+		if saved_language != "":
+			return saved_language
+	return TranslationServer.get_locale().rsplit("_")[0]
 
 
 func set_anti_aliasing(val: int):

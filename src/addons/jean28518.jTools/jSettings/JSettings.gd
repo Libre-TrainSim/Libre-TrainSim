@@ -1,7 +1,5 @@
 extends CanvasLayer
 
-var language_selector_prepared = false
-
 onready var tab_container = $JSettings/MarginContainer/VBoxContainer/TabContainer
 
 func popup():
@@ -253,13 +251,12 @@ func update_and_prepare_language_handling():
 	for i in language_codes.size():
 		_language_table[language_codes[i]] = i
 
-	# Prepare language selector
-	if not language_selector_prepared:
-		for index in range(_language_table.size()):
-			$"%Language".add_item("",index)
-		for language in _language_table.keys():
-			$"%Language".set_item_text(_language_table[language], TranslationServer.get_locale_name(language))
-		language_selector_prepared = true
+	# Tracks and trains can register languages after settings is first opened.
+	# Rebuild the displayed indices together with _language_table.
+	var selector: OptionButton = $"%Language"
+	selector.clear()
+	for index in range(language_codes.size()):
+		selector.add_item(TranslationServer.get_locale_name(language_codes[index]), index)
 
 	# If Language is not found, select one language, which is available
 	var language_code = get_language()
